@@ -1,0 +1,46 @@
+{
+  "format_version": 1,
+  "game": {
+    "name": "Final Doom",
+    "id": "SLUS-00331",
+    "boot_exe": "SLUS_003.31"
+  },
+  "marketing": {
+    "description": "",
+    "publisher": "",
+    "year": "",
+    "region": "USA",
+    "players": 1
+  },
+  "rom_identity": {
+    "cue_name": "Final Doom (USA).cue",
+    "bin_name": "Final Doom (USA) (Track 1).bin",
+    "track_counts": [
+      7
+    ],
+    "require_cue": true,
+    "data_track": {
+      "size": 53188128,
+      "md5": "a9d511b5f15fd8ecd725a197e49c8a9f",
+      "sha1": "3cf95144ba09dc8cdb039835c679da6ddb31283d",
+      "crc32": "a53462ad"
+    },
+    "disc_fp": "5a5b7c17981b46ea7010a5f877c0e1d0c1b4a3257f53e8f15108676475acaaa4"
+  },
+  "exe": {
+    "load_address": "0x80010000",
+    "entry_pc": "0x80010F08",
+    "text_size": "0x000DE800",
+    "stack_base": "0x801FFFF0"
+  },
+  "seeds": {
+    "count": 298,
+    "source": "boot_exe_jal"
+  },
+  "warnings": [],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}

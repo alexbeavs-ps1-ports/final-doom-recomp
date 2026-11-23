@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Final Doom"
+id = "SLUS-00331"
+players = 1
+exe = "disc/SLUS_003.31"
+disc = "disc/Final Doom (USA).cue"
+discs = ["disc/Final Doom (USA).cue"]
+disc_serials = ["SLUS-00331"]
+load_address = "0x80010000"
+entry_pc = "0x80010F08"
+text_size = "0x000DE800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Final Doom (USA) (Track 1).bin"
+cue_name = "Final Doom (USA).cue"
+boot_exe = "SLUS_003.31"
+known_sizes = [53188128]
+known_md5 = [
+  "a9d511b5f15fd8ecd725a197e49c8a9f",
+]
+known_sha1 = [
+  "3cf95144ba09dc8cdb039835c679da6ddb31283d",
+]
+known_crc32 = [
+  "a53462ad",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH1001.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Final Doom Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 7
+required_disc_fp = "5a5b7c17981b46ea7010a5f877c0e1d0c1b4a3257f53e8f15108676475acaaa4"
